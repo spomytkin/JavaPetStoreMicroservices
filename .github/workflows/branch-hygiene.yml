@@ -1,0 +1,102 @@
+name: Branch hygiene
+
+# Analysis, reporting and (only on explicit confirmation) automated
+# correction of stale PRs and branches. Manual trigger only, dry-run by
+# default: nothing is closed or deleted unless the run is started with
+# confirm=true. See docs/vulnerability-treatment/README.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      stale_days:
+        description: "Days without update before a PR/branch counts as stale"
+        required: true
+        default: "90"
+        type: string
+      confirm:
+        description: "Actually close stale PRs and delete stale branches"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  branch-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Analyze stale PRs and branches
+        uses: actions/github-script@v7
+        env:
+          STALE_DAYS: ${{ inputs.stale_days }}
+          CONFIRM: ${{ inputs.confirm }}
+        with:
+          script: |
+            const staleDays = Number(process.env.STALE_DAYS) || 90;
+            const confirm = process.env.CONFIRM === 'true';
+            const cutoff = Date.now() - staleDays * 24 * 60 * 60 * 1000;
+            const { owner, repo } = context.repo;
+
+            const repoInfo = await github.rest.repos.get({ owner, repo });
+            const defaultBranch = repoInfo.data.default_branch;
+
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: 'open', per_page: 100,
+            });
+            const stalePulls = pulls.filter(
+              (pr) => new Date(pr.updated_at).getTime() < cutoff
+            );
+            const openHeadBranches = new Set(
+              pulls
+                .filter((pr) => pr.head.repo && pr.head.repo.full_name === `${owner}/${repo}`)
+                .map((pr) => pr.head.ref)
+            );
+
+            const branches = await github.paginate(github.rest.repos.listBranches, {
+              owner, repo, per_page: 100,
+            });
+            const staleBranches = [];
+            for (const branch of branches) {
+              if (branch.name === defaultBranch || branch.protected) continue;
+              if (openHeadBranches.has(branch.name)) continue;
+              const commit = await github.rest.repos.getCommit({
+                owner, repo, ref: branch.commit.sha,
+              });
+              const committedAt = new Date(
+                commit.data.commit.committer.date
+              ).getTime();
+              if (committedAt < cutoff) staleBranches.push(branch.name);
+            }
+
+            const lines = [
+              `## Branch hygiene report`,
+              ``,
+              `- Stale threshold: ${staleDays} days`,
+              `- Mode: ${confirm ? 'CONFIRMED — corrections applied' : 'dry-run — nothing changed'}`,
+              `- Stale open PRs: ${stalePulls.length}`,
+              ...stalePulls.map((pr) => `  - #${pr.number} ${pr.title} (updated ${pr.updated_at})`),
+              `- Stale branches: ${staleBranches.length}`,
+              ...staleBranches.map((name) => `  - \`${name}\``),
+            ];
+            await core.summary.addRaw(lines.join('\n')).write();
+            core.info(lines.join('\n'));
+
+            if (!confirm) return;
+
+            for (const pr of stalePulls) {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: pr.number,
+                body: `Closing as stale: no update for ${staleDays}+ days ` +
+                  `(branch-hygiene workflow). Reopen if this work is still active.`,
+              });
+              await github.rest.pulls.update({
+                owner, repo, pull_number: pr.number, state: 'closed',
+              });
+            }
+            for (const name of staleBranches) {
+              await github.rest.git.deleteRef({
+                owner, repo, ref: `heads/${name}`,
+              });
+            }

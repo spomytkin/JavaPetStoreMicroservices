@@ -35,6 +35,16 @@ For local development environment Kubernetes opions, please refer to the separat
 ### Application Architecture
 The application architecture is depicted in the provided image.
 
+## Vulnerability treatment demo
+
+This repo also demonstrates a sanitized, public version of an enterprise
+agentic vulnerability-treatment loop: Dependabot/CodeQL intake, triage
+into agent-ready remediation tasks, isolated `fix/vuln-*` branches,
+verification, human review gates, Git-versioned progress reporting
+(Markdown for humans, JSON export for agents/tooling), and
+analysis/reporting/automated correction of stale PRs and branches.
+See [docs/vulnerability-treatment/README.md](docs/vulnerability-treatment/README.md).
+
 ## Detailed Project History
 For a backround on the history and evolution of the PetStore project, please refer to the separate document: [docs\PetStore_Project_History.md](docs/PetStore_Project_History.md)
 
