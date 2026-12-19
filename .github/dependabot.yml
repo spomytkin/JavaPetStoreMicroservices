@@ -1,0 +1,60 @@
+# Vulnerability intake: dependency updates for every module.
+# See docs/vulnerability-treatment/README.md for the full treatment loop.
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies", "vulnerability-treatment"]
+    commit-message:
+      prefix: "fix(deps)"
+  - package-ecosystem: "maven"
+    directory: "/api-gateway"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies", "vulnerability-treatment"]
+    commit-message:
+      prefix: "fix(deps)"
+  - package-ecosystem: "maven"
+    directory: "/product-service"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies", "vulnerability-treatment"]
+    commit-message:
+      prefix: "fix(deps)"
+  - package-ecosystem: "maven"
+    directory: "/order-service"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies", "vulnerability-treatment"]
+    commit-message:
+      prefix: "fix(deps)"
+  - package-ecosystem: "maven"
+    directory: "/inventory-service"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies", "vulnerability-treatment"]
+    commit-message:
+      prefix: "fix(deps)"
+  - package-ecosystem: "maven"
+    directory: "/notification-service"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies", "vulnerability-treatment"]
+    commit-message:
+      prefix: "fix(deps)"
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies", "vulnerability-treatment"]
+    commit-message:
+      prefix: "fix(deps)"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies", "vulnerability-treatment"]
+    commit-message:
+      prefix: "fix(ci)"
