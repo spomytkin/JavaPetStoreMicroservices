@@ -1,6 +1,5 @@
 package com.PetStore.order.client;
 
-import groovy.util.logging.Slf4j;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import org.slf4j.Logger;
@@ -12,7 +11,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@Slf4j
 public interface InventoryClient {
 
     Logger log = LoggerFactory.getLogger(InventoryClient.class);
