@@ -29,16 +29,6 @@
   </properties>
   <build>
     <plugins>
-    <plugin>    
-        <groupId>org.springframework.boot</groupId> 
-        <artifactId>spring-boot-maven-plugin</artifactId>   
-        <configuration>     
-            <docker>       
-               <!--fix for new Docker-->     
-                <host>//./pipe/dockerDesktopLinuxEngine</host>      
-            </docker>   
-        </configuration>
-    </plugin>
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
@@ -48,6 +38,8 @@
             <publish>true</publish>
           </image>
           <docker>
+            <!--fix for new Docker-->
+            <host>//./pipe/dockerDesktopLinuxEngine</host>
             <publishRegistry>
               <username>${dockerUser}</username>
               <password>${dockerPassword}</password>

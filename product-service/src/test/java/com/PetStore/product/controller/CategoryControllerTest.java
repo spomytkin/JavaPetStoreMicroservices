@@ -40,6 +40,7 @@ class CategoryControllerTest {
 
     private CategoryRequest validCategoryRequest;
     private CategoryResponse categoryResponse;
+    private CategoryResponse rootCategoryResponse;
     private CategoryTreeResponse rootCategoryTreeResponse;
     private CategoryResponse childCategoryResponse;
 
@@ -63,12 +64,26 @@ class CategoryControllerTest {
                 now
         );
 
+        rootCategoryResponse = new CategoryResponse(
+                "root-id",
+                "Root Category",
+                "Root Description",
+                null,
+                List.of("child-id-1", "child-id-2"),
+                now,
+                now
+        );
+
         rootCategoryTreeResponse = new CategoryTreeResponse(
                 "root-id",
                 "Root Category",
                 "Root Description",
                 null,
-                List.of(),
+                List.of(
+                        new CategoryTreeResponse("child-id-1", "Child Category",
+                                "Child Description", "root-id", List.of(), now, now),
+                        new CategoryTreeResponse("child-id-2", "Child Category 2",
+                                "Child Description 2", "root-id", List.of(), now, now)),
                 now,
                 now
         );
@@ -179,7 +194,7 @@ class CategoryControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].id").value("root-id"))
-                .andExpect(jsonPath("$[0].childIds.length()").value(2));
+                .andExpect(jsonPath("$[0].children.length()").value(2));
 
         verify(categoryService).getCategoryTree();
     }

@@ -45,6 +45,18 @@
 			<version>1.25.0-beta35</version>
 		</dependency>
 
+		<!-- Boot 4.2 workaround: langchain4j beta35's Spring RestClient
+		     http client references ClientHttpRequestFactorySettings, renamed
+		     to HttpClientSettings in Boot 4.2, so its autoconfigured
+		     HttpClientBuilder fails at startup. ShoppingAssistantConfig
+		     supplies JDK-client builders instead until langchain4j ships
+		     a Boot 4.2-compatible release. -->
+		<dependency>
+			<groupId>dev.langchain4j</groupId>
+			<artifactId>langchain4j-http-client-jdk</artifactId>
+			<version>1.25.0</version>
+		</dependency>
+
 		<!--		<dependency>-->
 		<!--			<groupId>dev.langchain4j</groupId>-->
 		<!--			<artifactId>langchain4j-ollama-spring-boot-starter</artifactId>-->
@@ -73,6 +85,13 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <!-- Boot 4: langchain4j OpenAI autoconfig needs
+             org.springframework.boot.http.client.ClientHttpRequestFactoryBuilder,
+             which now lives in the restclient starter (was in spring-boot core). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-restclient</artifactId>
         </dependency>
         <dependency>
             <groupId>io.micrometer</groupId>
