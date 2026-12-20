@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.4.2</version>
+    <version>4.2.0</version>
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
   <groupId>com.PetStore</groupId>
@@ -23,22 +23,12 @@
 
   <properties>
     <java.version>21</java.version>
-    <spring-cloud.version>2023.0.1</spring-cloud.version>
+    <spring-cloud.version>2026.0.1</spring-cloud.version>
     <dockerPassword>${dockerPwd}</dockerPassword>
     <dockerUser>${dockerUsr}</dockerUser>
   </properties>
   <build>
     <plugins>
-    <plugin>    
-        <groupId>org.springframework.boot</groupId> 
-        <artifactId>spring-boot-maven-plugin</artifactId>   
-        <configuration>     
-            <docker>       
-               <!--fix for new Docker-->     
-                <host>//./pipe/dockerDesktopLinuxEngine</host>      
-            </docker>   
-        </configuration>
-    </plugin>
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
@@ -48,6 +38,8 @@
             <publish>true</publish>
           </image>
           <docker>
+            <!--fix for new Docker-->
+            <host>//./pipe/dockerDesktopLinuxEngine</host>
             <publishRegistry>
               <username>${dockerUser}</username>
               <password>${dockerPassword}</password>

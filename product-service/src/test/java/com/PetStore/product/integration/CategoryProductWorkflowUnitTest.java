@@ -2,6 +2,7 @@ package com.PetStore.product.integration;
 
 import com.PetStore.product.dto.CategoryRequest;
 import com.PetStore.product.dto.CategoryResponse;
+import com.PetStore.product.dto.CategoryTreeResponse;
 import com.PetStore.product.dto.ProductRequest;
 import com.PetStore.product.dto.ProductResponse;
 import com.PetStore.product.exception.CategoryDeletionException;
@@ -297,13 +298,13 @@ class CategoryProductWorkflowUnitTest {
         List<Category> allCategories = List.of(rootCategory, childCategory);
         when(categoryRepository.findAll()).thenReturn(allCategories);
 
-        List<CategoryResponse> categoryTree = categoryService.getCategoryTree();
+        List<CategoryTreeResponse> categoryTree = categoryService.getCategoryTree();
 
         // Verify tree structure
         assertThat(categoryTree).hasSize(1); // One root category
-        CategoryResponse rootInTree = categoryTree.get(0);
+        CategoryTreeResponse rootInTree = categoryTree.get(0);
         assertThat(rootInTree.name()).isEqualTo("Pets");
-        assertThat(rootInTree.childIds()).contains("child-001");
+        assertThat(rootInTree.children()).extracting(CategoryTreeResponse::id).contains("child-001");
     }
 
     @Test

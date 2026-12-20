@@ -2,7 +2,7 @@ package com.PetStore.order.controller;
 
 import com.PetStore.order.dto.OrderRequest;
 import com.PetStore.order.service.OrderService;
-import groovy.util.logging.Slf4j;
+import lombok.extern.slf4j.Slf4j;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import io.github.resilience4j.timelimiter.annotation.TimeLimiter;

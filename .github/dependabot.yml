@@ -1,49 +1,43 @@
 # Vulnerability intake: dependency updates for every module.
 # See docs/vulnerability-treatment/README.md for the full treatment loop.
+#
+# Grouping (added 2026-12-19): the first weekly run opened 39 PRs for ~12
+# distinct bumps because each module pom got its own PR per shared
+# dependency. One multi-directory entry per ecosystem plus groups keeps
+# that to a handful: platform majors arrive as one "chapter" PR,
+# everything else batches by update type.
 version: 2
 updates:
   - package-ecosystem: "maven"
-    directory: "/"
+    directories:
+      - "/"
+      - "/api-gateway"
+      - "/product-service"
+      - "/order-service"
+      - "/inventory-service"
+      - "/notification-service"
     schedule:
       interval: "weekly"
     labels: ["dependencies", "vulnerability-treatment"]
     commit-message:
       prefix: "fix(deps)"
-  - package-ecosystem: "maven"
-    directory: "/api-gateway"
-    schedule:
-      interval: "weekly"
-    labels: ["dependencies", "vulnerability-treatment"]
-    commit-message:
-      prefix: "fix(deps)"
-  - package-ecosystem: "maven"
-    directory: "/product-service"
-    schedule:
-      interval: "weekly"
-    labels: ["dependencies", "vulnerability-treatment"]
-    commit-message:
-      prefix: "fix(deps)"
-  - package-ecosystem: "maven"
-    directory: "/order-service"
-    schedule:
-      interval: "weekly"
-    labels: ["dependencies", "vulnerability-treatment"]
-    commit-message:
-      prefix: "fix(deps)"
-  - package-ecosystem: "maven"
-    directory: "/inventory-service"
-    schedule:
-      interval: "weekly"
-    labels: ["dependencies", "vulnerability-treatment"]
-    commit-message:
-      prefix: "fix(deps)"
-  - package-ecosystem: "maven"
-    directory: "/notification-service"
-    schedule:
-      interval: "weekly"
-    labels: ["dependencies", "vulnerability-treatment"]
-    commit-message:
-      prefix: "fix(deps)"
+    groups:
+      # Platform chapter: Boot / Spring Cloud / springdoc / langchain4j
+      # move together (e.g. the Spring Boot 4.2 upgrade), never as
+      # per-module PRs.
+      spring-platform:
+        patterns:
+          - "org.springframework*"
+          - "org.springdoc*"
+          - "dev.langchain4j*"
+          - "io.micrometer*"
+          - "org.testcontainers*"
+      maven-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      maven-major:
+        patterns: ["*"]
+        update-types: ["major"]
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
@@ -51,6 +45,19 @@ updates:
     labels: ["dependencies", "vulnerability-treatment"]
     commit-message:
       prefix: "fix(deps)"
+    groups:
+      # Angular majors are a platform chapter, not five separate PRs.
+      angular:
+        patterns:
+          - "@angular*"
+          - "@types/jasmine"
+          - "karma-jasmine-html-reporter"
+      npm-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      npm-major:
+        patterns: ["*"]
+        update-types: ["major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -58,3 +65,6 @@ updates:
     labels: ["dependencies", "vulnerability-treatment"]
     commit-message:
       prefix: "fix(ci)"
+    groups:
+      ci-actions:
+        patterns: ["*"]

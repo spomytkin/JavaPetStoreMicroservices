@@ -8,12 +8,12 @@ import com.PetStore.product.exception.CategoryHierarchyException;
 import com.PetStore.product.exception.CategoryNotFoundException;
 import com.PetStore.product.exception.CategoryValidationException;
 import com.PetStore.product.service.CategoryService;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -32,7 +32,7 @@ class CategoryControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
+    @MockitoBean
     private CategoryService categoryService;
 
     @Autowired
@@ -40,6 +40,7 @@ class CategoryControllerTest {
 
     private CategoryRequest validCategoryRequest;
     private CategoryResponse categoryResponse;
+    private CategoryResponse rootCategoryResponse;
     private CategoryTreeResponse rootCategoryTreeResponse;
     private CategoryResponse childCategoryResponse;
 
@@ -63,12 +64,26 @@ class CategoryControllerTest {
                 now
         );
 
+        rootCategoryResponse = new CategoryResponse(
+                "root-id",
+                "Root Category",
+                "Root Description",
+                null,
+                List.of("child-id-1", "child-id-2"),
+                now,
+                now
+        );
+
         rootCategoryTreeResponse = new CategoryTreeResponse(
                 "root-id",
                 "Root Category",
                 "Root Description",
                 null,
-                List.of(),
+                List.of(
+                        new CategoryTreeResponse("child-id-1", "Child Category",
+                                "Child Description", "root-id", List.of(), now, now),
+                        new CategoryTreeResponse("child-id-2", "Child Category 2",
+                                "Child Description 2", "root-id", List.of(), now, now)),
                 now,
                 now
         );
@@ -179,7 +194,7 @@ class CategoryControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].id").value("root-id"))
-                .andExpect(jsonPath("$[0].childIds.length()").value(2));
+                .andExpect(jsonPath("$[0].children.length()").value(2));
 
         verify(categoryService).getCategoryTree();
     }

@@ -2,6 +2,7 @@ package com.PetStore.product.service;
 
 import com.PetStore.product.dto.CategoryRequest;
 import com.PetStore.product.dto.CategoryResponse;
+import com.PetStore.product.dto.CategoryTreeResponse;
 import com.PetStore.product.exception.CategoryDeletionException;
 import com.PetStore.product.exception.CategoryHierarchyException;
 import com.PetStore.product.exception.CategoryNotFoundException;
@@ -517,7 +518,7 @@ class CategoryServiceTest {
         when(categoryRepository.findByParentId("child-001")).thenReturn(Arrays.asList());
 
         // When
-        List<CategoryResponse> result = categoryService.getCategoryTree();
+        List<CategoryTreeResponse> result = categoryService.getCategoryTree();
 
         // Then
         assertNotNull(result);
