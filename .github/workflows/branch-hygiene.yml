@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Analyze stale PRs and branches
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           STALE_DAYS: ${{ inputs.stale_days }}
           CONFIRM: ${{ inputs.confirm }}
