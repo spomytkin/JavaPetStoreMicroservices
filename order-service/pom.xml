@@ -89,12 +89,12 @@
         <dependency>
             <groupId>io.confluent</groupId>
             <artifactId>kafka-avro-serializer</artifactId>
-            <version>7.6.0</version>
+            <version>8.4.1</version>
         </dependency>
         <dependency>
             <groupId>io.confluent</groupId>
             <artifactId>kafka-schema-registry-client</artifactId>
-            <version>7.6.0</version>
+            <version>8.4.1</version>
         </dependency>
         <dependency>
             <groupId>org.apache.avro</groupId>
