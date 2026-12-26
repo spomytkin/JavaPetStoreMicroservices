@@ -134,14 +134,14 @@
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
-            <version>7.0.0</version>
+            <version>7.0.1</version>
         </dependency>
         <!-- spring-cloud-starter-contract-stub-runner removed in spike: no Spring Cloud 2026.0 release;
              WireMock now explicit (was transitive via stub-runner) -->
         <dependency>
             <groupId>org.wiremock</groupId>
             <artifactId>wiremock-standalone</artifactId>
-            <version>3.13.2</version>
+            <version>3.13.3</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
