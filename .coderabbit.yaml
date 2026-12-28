@@ -1,0 +1,17 @@
+# CodeRabbit pilot config for spomytkin/JavaPetStoreMicroservices — advisory only.
+language: en-US
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  poem: false
+  disable_cache: true
+  path_filters:
+    - "!**/target/**"
+    - "!**/*.lock"
+  auto_review:
+    enabled: true
+    drafts: false
+    ignore_title_keywords:
+      - "Bump "
+knowledge_base:
+  opt_out: true
